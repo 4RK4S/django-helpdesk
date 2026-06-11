@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ticket.title }} - Django Helpdesk{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h1>{{ ticket.title }}</h1>
+    <p><strong>Status:</strong> {{ ticket.status }}</p>
+    <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+    <p><strong>Created:</strong> {{ ticket.created_at|date:"Y-m-d H:i" }}</p>
+    <p><strong>Updated:</strong> {{ ticket.updated_at|date:"Y-m-d H:i" }}</p>
+
+    <h2>Description</h2>
+    <p>{{ ticket.description|linebreaks }}</p>
+</div>
+
+<div class="actions">
+    <a class="button secondary" href="{% url 'ticket_list' %}">Back to Tickets</a>
+    <a class="button" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
+    <a class="button danger" href="{% url 'ticket_delete' ticket.pk %}">Delete</a>
+</div>
+{% endblock %}
